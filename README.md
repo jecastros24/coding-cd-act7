@@ -75,4 +75,4 @@ stock-market/
 ### Demostración
 
 - **URL pública:** _pendiente de despliegue en AWS_
-- **Repositorio de código:** este repositorio.
+- **Repositorio de código:** https://github.com/jecastros24/coding-cd-act7
