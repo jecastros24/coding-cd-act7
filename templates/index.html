@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stock Market | Julian Castro</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="page">
+    <header class="institution">
+      <p class="line line-1">Universidad del Valle</p>
+      <p class="line line-2">Facultad de Ingenieria</p>
+      <p class="line line-3">Ingenieria de Sistemas</p>
+      <p class="line line-3">Julian Enrique CAstro Segura</p>
+      <p class="line line-4">Maestria CODING</p>
+    </header>
+
+    <main class="card">
+      <div class="card-head">Demostración:  URL pública o una captura de pantalla que evidencie que el servicio está funcionando correctamente en la nube. 
+        <h2>Stock Market</h2>
+        <p class="subtitle">
+          Consulta de datos historicos &middot; Ticker <span class="ticker">{{ ticker }}</span>
+        </p>
+      </div>
+
+      <form class="query-form" method="get" action="/">
+        <div class="field">
+          <label for="start_date">Fecha inicial</label>
+          <input type="date" id="start_date" name="start_date" value="{{ start_date }}" required />
+        </div>
+        <div class="field">
+          <label for="end_date">Fecha final</label>
+          <input type="date" id="end_date" name="end_date" value="{{ end_date }}" required />
+        </div>
+        <button type="submit" class="btn">Consultar</button>
+      </form>
+
+      {% if error %}
+      <div class="alert" role="alert">{{ error }}</div>
+      {% endif %}
+
+      {% if table %}
+      <div class="meta">
+        <div class="meta-item">
+          <span class="meta-label">Fecha de consulta</span>
+          <span class="meta-value">{{ start_date }} &rarr; {{ end_date }}</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Fecha de ejecucion</span>
+          <span class="meta-value">{{ executed_at }}</span>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        {{ table | safe }}
+      </div>
+      {% endif %}
+    </main>
+  </div>
+</body>
+</html>

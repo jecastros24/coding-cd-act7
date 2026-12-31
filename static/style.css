@@ -1,0 +1,298 @@
+:root {
+  --uv-blue: #660300;
+  --uv-blue-dark: #470000;
+  --uv-gold: #c8a24a;
+  --text: #1f2937;
+  --muted: #64748b;
+  --bg-1: #eef3fb;
+  --bg-2: #f8fafc;
+  --card: #ffffff;
+  --border: #e2e8f0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+  background: linear-gradient(135deg, var(--bg-1), var(--bg-2));
+}
+
+.page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3rem;
+}
+
+/* ---------- Encabezado institucional ---------- */
+.institution {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.institution .line {
+  margin: 0;
+}
+
+.line-1 {
+  font-size: clamp(1.5rem, 3.4vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--uv-blue);
+}
+
+.line-2 {
+  margin-top: 0.35rem !important;
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--uv-blue-dark);
+}
+
+.line-3 {
+  margin-top: 0.25rem !important;
+  font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.line-4 {
+  margin-top: 0.9rem !important;
+  display: inline-block;
+  padding: 0.35rem 1.1rem;
+  border-radius: 999px;
+  font-size: clamp(0.85rem, 1.5vw, 1rem);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--uv-blue), var(--uv-blue-dark));
+  box-shadow: 0 6px 16px rgba(0, 51, 102, 0.25);
+}
+
+/* ---------- Tarjeta principal ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+}
+
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.card-head h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--uv-blue);
+  letter-spacing: 0.04em;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.ticker {
+  font-weight: 700;
+  color: var(--uv-blue);
+}
+
+/* ---------- Formulario de consulta ---------- */
+.query-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+  padding: 1rem;
+  margin-bottom: 1.25rem;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.query-form .field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1 1 180px;
+}
+
+.query-form label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.query-form input[type="date"] {
+  padding: 0.6rem 0.7rem;
+  font-size: 0.92rem;
+  font-family: inherit;
+  color: var(--text);
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.query-form input[type="date"]:focus {
+  border-color: var(--uv-blue);
+  box-shadow: 0 0 0 3px rgba(0, 51, 102, 0.14);
+}
+
+.btn {
+  padding: 0.68rem 1.6rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  font-family: inherit;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--uv-blue), var(--uv-blue-dark));
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 51, 102, 0.22);
+  transition: transform 0.12s ease, box-shadow 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 9px 20px rgba(0, 51, 102, 0.3);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+/* ---------- Mensajes y metadatos ---------- */
+.alert {
+  padding: 0.8rem 1rem;
+  margin-bottom: 1.1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #92400e;
+  background: #fef3c7;
+  border: 1px solid #fcd34d;
+  border-radius: 10px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  background: #eef4ff;
+  border: 1px solid #dbe7ff;
+  border-radius: 10px;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.meta-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.meta-value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--uv-blue-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Tabla ---------- */
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: 10px;
+}
+
+.stock-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.stock-table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--uv-blue);
+  color: #ffffff;
+  font-weight: 600;
+  padding: 0.65rem 0.8rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.stock-table thead th:first-child {
+  text-align: left;
+}
+
+.stock-table tbody td {
+  padding: 0.55rem 0.8rem;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.stock-table tbody td:first-child {
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+  color: var(--uv-blue-dark);
+  font-weight: 500;
+}
+
+.stock-table tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+.stock-table tbody tr:hover {
+  background: #eef4ff;
+}
+
+.stock-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* yfinance puede entregar encabezados multinivel */
+.stock-table thead tr:nth-child(2) th {
+  background: var(--uv-blue-dark);
+  font-weight: 500;
+}
+
+@media (max-width: 600px) {
+  .card {
+    padding: 1rem;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
